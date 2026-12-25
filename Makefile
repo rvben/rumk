@@ -16,7 +16,7 @@ VSCODE = editors/vscode
 VSCODE_PACKAGES ?= packages
 PYTHON ?= python3
 PRE_COMMIT_SPEC = pre-commit==4.6.0
-MATURIN_SPEC = maturin>=1.8,<2.0
+MATURIN_SPEC = maturin==1.17.0
 # ci-tools installs the pinned Python tools here, so local runs use what CI uses.
 CI_VENV = target/ci-tools
 CI_BIN = $(CI_VENV)/$(if $(filter Windows_NT,$(OS)),Scripts,bin)
