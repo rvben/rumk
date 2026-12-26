@@ -45,11 +45,9 @@ jobs:
             .
             fuzz
 
-      # Built here rather than downloaded: a prebuilt cargo-fuzz is a static
-      # musl binary, which both targets its own triple instead of this host's
-      # and links a libc the sanitizer refuses to work with.
+      # Built here rather than downloaded; see fuzz-tools in the Makefile.
       - name: Install cargo-fuzz
-        run: cargo install cargo-fuzz --locked
+        run: make fuzz-tools
 
       - name: Fuzz every target
         env:

@@ -1,5 +1,5 @@
 .PHONY: all build test lint fmt fmt-check clean install run check-examples
-.PHONY: msrv-check dependency-check check-gnu-fixtures check-corpus fuzz check-fuzz
+.PHONY: msrv-check dependency-check check-gnu-fixtures check-corpus fuzz fuzz-tools check-fuzz
 .PHONY: release-check benchmark help check-comparison check-semantic
 .PHONY: ci ci-tools ci-quality ci-test ci-compat ci-package check-hooks check-scripts
 .PHONY: release-tools release-validate release-build release-sdist release-checksums
@@ -148,6 +148,13 @@ fuzz:
 		$(CARGO) +nightly fuzz run --target $(FUZZ_TARGET) $$target \
 			fuzz/corpus/$$target $(FUZZ_SEEDS) -- -max_total_time=$(FUZZ_TIME) || exit 1; \
 	done
+
+# Built from source rather than downloaded: a prebuilt cargo-fuzz is a static
+# musl binary, which targets its own triple instead of the host's and links a
+# libc the sanitizer refuses to work with.
+CARGO_FUZZ_VERSION = 0.13.2
+fuzz-tools:
+	$(CARGO) install cargo-fuzz --version $(CARGO_FUZZ_VERSION) --locked
 
 # The fuzz crate is built only by the scheduled Fuzz workflow, so a change to
 # the library can leave a target uncompilable until then, and `fuzz` stops at
